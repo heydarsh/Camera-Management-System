@@ -1,0 +1,25 @@
+version: '3.8'
+
+services:
+  camera-system:
+    build: .
+    container_name: camera-management-system
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./recordings:/app/recordings
+      - ./camera_system.db:/app/camera_system.db
+    environment:
+      - DATABASE_URL=sqlite:///./camera_system.db
+      - SECRET_KEY=your-secret-key-change-this
+      - ALGORITHM=HS256
+      - ACCESS_TOKEN_EXPIRE_MINUTES=30
+      - FFMPEG_PATH=ffmpeg
+      - RECORDINGS_DIR=./recordings
+    restart: unless-stopped
+    networks:
+      - camera-network
+
+networks:
+  camera-network:
+    driver: bridge
